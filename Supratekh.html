@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SupraHire is a free resume maker with no sign-up. Create a fresher or experienced resume, check your ATS score, download PDF or Word and search jobs.">
+<link rel="canonical" href="https://prasad5h4.github.io/Suprahire/">
+<meta property="og:title" content="SupraHire: Free Resume Maker for Freshers">
+<meta property="og:url" content="https://prasad5h4.github.io/Suprahire/">
+<title>Plain Resume: free resume builder</title>
+<meta name="claude:search" content="A free resume builder and ATS checker. Compare a resume with a job description, see a score and missing keywords, and export a clean PDF. A simple CV maker with a form beside a paper preview.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efedf8;--panel:#fff;--ink:#1d1838;--mute:#5d587a;--line:#c9c4e0;--accent:#5b3fd1;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f24;--panel:#1e1a38;--ink:#edebf8;--mute:#aea9cc;--line:#453f6b;--accent:#a996ff;--on:#160d3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120f24;--panel:#1e1a38;--ink:#edebf8;--mute:#aea9cc;--line:#453f6b;--accent:#a996ff;--on:#160d3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif}
+header,main{max-width:68rem;margin:auto;padding:1rem}
+h1{font:700 2rem/1.15 'Source Serif 4',Georgia,serif;margin:.5rem 0}
+header p{color:var(--mute);margin:0;max-width:40rem}
+main{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
+label{display:block;font-weight:600;margin-bottom:.8rem}
+input,textarea{display:block;width:100%;margin-top:.25rem;padding:.6rem;font:inherit;font-weight:400;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 1rem 'Source Sans 3',system-ui,sans-serif;padding:.6rem 1rem;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+article{--ink:#1d1838;background:#fff;color:var(--ink);padding:2rem 1.5rem;min-height:36rem;box-shadow:0 2px 14px #0003;overflow-wrap:anywhere}
+article h2{font:700 1.8rem 'Source Serif 4',Georgia,serif;margin:0}
+article h3{font:700 1.05rem 'Source Serif 4',Georgia,serif;border-bottom:1.5px solid #1d1838;margin:1.2rem 0 .4rem}
+article p{margin:0;white-space:pre-wrap}
+article [hidden]{display:none}
+@media print{:root{padding:0}body{background:#fff}header,form{display:none}main{display:block;padding:0}article{box-shadow:none;padding:0;min-height:0}@page{margin:16mm}}
+header{background:#2a1b63;color:#fff;max-width:none;padding:2rem max(1rem,calc(50% - 33rem))}
+header p{color:#dcd5ff}h1{font-size:clamp(2rem,6vw,3.2rem)}
+#match{max-width:66rem;margin:1.25rem auto 0;background:var(--panel);border-top:6px solid var(--accent);padding:1.25rem;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+#match h2{font:700 1.4rem 'Source Serif 4',Georgia,serif;margin:0 0 .75rem}
+#dial{--p:0;width:10rem;height:10rem;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+#dial b{width:7.8rem;height:7.8rem;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:700 2.6rem 'Source Serif 4',Georgia,serif}
+#overview{text-align:center;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chips span,.chips button{font-size:.95rem;font-weight:400;padding:.2rem .7rem;border-radius:2rem;border:1px solid var(--accent);background:none;color:var(--ink)}
+.chips button{border-style:dashed}
+#checks{padding-left:1.2rem}
+@media print{#match{display:none}header{display:none}}
+#bar{max-width:66rem;margin:1rem auto 0;padding:0 1rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+#bar label{margin:0;flex:1 1 12rem}
+select{display:block;width:100%;padding:.6rem;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+article.modern{border-top:10px solid #5b3fd1}article.modern h2,article.modern h3{font-family:'Source Sans 3',sans-serif;color:#5b3fd1;border-color:#5b3fd1}
+article.compact{font-size:.9rem;line-height:1.35}article.compact h2{font-size:1.4rem}article.compact h3{margin:.6rem 0 .25rem}
+@media print{#bar{display:none}article{print-color-adjust:exact}}
+footer{text-align:center;padding:1.25rem 1rem;background:#2a1b63;color:#fff;font-weight:600}
+@media print{footer{display:none}}
+html{scroll-behavior:smooth}
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:2rem;align-items:center;padding-top:3.5rem;padding-bottom:3rem;background:radial-gradient(circle at 85% 20%,#7b4dff 0,transparent 45%),radial-gradient(circle at 5% 100%,#c0398b 0,transparent 45%),#1b1047}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);letter-spacing:-.02em}
+header>div>p{font-size:1.25rem}header>p{grid-column:1/-1;font-size:.9rem;max-width:none}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+nav a{padding:.85rem 1.4rem;border-radius:3rem;font-weight:700;text-decoration:none;color:#fff;border:2px solid #fff}
+nav a:first-child{background:#ffd166;border-color:#ffd166;color:#1b1047}
+.art{position:relative;width:14rem;height:17rem;margin:auto;padding:1.5rem;background:#fff;border-radius:10px;transform:rotate(4deg);box-shadow:0 30px 60px #0008}
+.art i{display:block;height:.7rem;margin-bottom:1.3rem;border-radius:1rem;background:#dcd7f3}.art i:first-child{width:60%;height:1.2rem;background:#2a1b63}.art i:nth-child(odd){width:80%}
+.art b{position:absolute;right:-1.5rem;bottom:-1.2rem;width:6.5rem;height:6.5rem;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.2;font-size:1.2rem;background:#ffd166;color:#1b1047;transform:rotate(-4deg)}
+#match,#f{border-radius:18px;box-shadow:0 12px 35px #2a1b6322;scroll-margin-top:1rem}
+#f{background:var(--panel);padding:1.25rem}
+input,textarea,select{border-radius:10px}button{border-radius:3rem}
+article{border-radius:6px}
+@media(min-width:50rem) and (min-height:35rem){article{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header{display:none}article{position:static;max-height:none;overflow:visible}}
+article.elegant{font-family:'Source Serif 4',Georgia,serif}article.elegant>h2,article.elegant>p{text-align:center}article.elegant h3{color:#7a2e4d;border-bottom:3px double #7a2e4d}
+article.banner>h2{margin:-2rem -1.5rem .75rem;padding:1.75rem 1.5rem;background:#2a1b63;color:#fff;print-color-adjust:exact}article.banner h3{border:0;border-left:6px solid #5b3fd1;padding-left:.5rem}
+article.minimal h3{border:0;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:#5d587a}
+article.two{columns:2;column-gap:1.5rem;font-size:.9rem}article.two>h2,article.two>p{column-span:all}article.two h3{margin-top:0;break-after:avoid}article.two section{margin-bottom:1rem}
+.tool{max-width:66rem;margin:1.25rem auto;background:var(--panel);border-radius:18px;padding:1.25rem}
+#thumbs{display:flex;gap:.6rem;overflow-x:auto;flex-basis:100%;padding:.25rem}
+#thumbs button{flex:0 0 5.5rem;background:#fff;color:#1d1838;border-radius:8px;border:2px solid var(--line);padding:.4rem;font-size:.75rem}
+#thumbs button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#thumbs i{display:block;height:3.5rem;margin-bottom:.3rem;background:repeating-linear-gradient(#0000 0 6px,#bbb6d6 6px 9px)}
+#thumbs [data-t=""] i{border-top:6px solid #1d1838}#thumbs [data-t=modern] i{border-top:6px solid #5b3fd1}#thumbs [data-t=compact] i{background-size:100% 6px}#thumbs [data-t=elegant] i{border-top:6px double #7a2e4d;margin-inline:.5rem}#thumbs [data-t=banner] i{border-top:18px solid #2a1b63}#thumbs [data-t=two] i{background-image:linear-gradient(90deg,#0000 46%,#fff 46% 54%,#0000 54%),repeating-linear-gradient(#0000 0 6px,#bbb6d6 6px 9px)}
+@media print{.tool{display:none}article h2,article h3{break-after:avoid}article p{orphans:3;widows:3}}
+#order div{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.4rem 0}#order b{flex:1 1 7rem}#order button{padding:.3rem .7rem;font-size:.85rem}
+article section.off{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}@keyframes float{50%{translate:0 -12px}}
+header>div,#bar,#match,#f,.tool{animation:rise .7s ease-out both}#f{animation-delay:.15s}.art{animation:float 5s ease-in-out infinite}
+button,nav a{transition:transform .2s,box-shadow .2s}button:hover,nav a:hover{transform:translateY(-2px);box-shadow:0 8px 18px #2a1b6340}button:active{transform:scale(.96)}
+}
+article p div{min-height:.6em}article p .li{position:relative;padding-left:1.1em}article p .li::before{content:'•';position:absolute;left:.15em}
+article h2{line-height:1.2;margin-bottom:.2rem}#role{font-weight:600}#role:empty,#contact:empty{display:none}article h3{line-height:1.3;padding-bottom:.2rem}
+body{overflow-x:clip}main>*,#match>*,header>*{min-width:0}input,select,textarea{max-width:100%;font-size:1rem}
+#match,.tool{width:calc(100% - 1.5rem);box-sizing:border-box}
+@media screen and (max-width:40rem){
+header{padding-top:2rem;padding-bottom:2rem}.art{display:none}h1{font-size:2rem}header>div>p{font-size:1.05rem}nav a{flex:1 1 100%;text-align:center}
+main{padding:.75rem}#match,.tool,#f{padding:1rem}#bar{padding:0 .75rem}#bar>button{flex:1 1 40%}button{min-height:2.75rem}
+article{padding:1.25rem 1rem;min-height:0}article.banner>h2{margin:-1.25rem -1rem .75rem;padding:1.25rem 1rem}article.two{columns:1}
+}
+@media screen and (min-width:90rem){header{padding-inline:calc(50% - 41rem)}main,#bar{max-width:84rem}#match,.tool{max-width:82rem}}
+</style>
+</head>
+<body>
+<header><div><p><b>SupraHire</b></p><h1>Get your resume past the screen and into the interview</h1>
+<p>Build it, match it to the job, and see what’s missing while you type.</p>
+<nav><a href="#match">Check my ATS score</a><a href="#f">Build my resume</a></nav></div>
+<div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>ATS<br>check</b></div>
+<p>Free, with no sign-up. Privacy: your text and uploaded files are processed and saved only in this browser. Anyone using this browser can see them. A candidate is erased one minute after you download their resume, unless you choose to keep it. Download your resume as PDF or Word.</p>
+</header>
+<div id="bar">
+<label>Candidate<select id="who"></select></label>
+<button type="button" id="new">New candidate</button><button type="button" id="del">Delete candidate</button>
+<label hidden>Template<select id="tpl"><option value="">Classic</option><option value="modern">Modern</option><option value="compact">Compact</option><option value="elegant">Elegant</option><option value="banner">Bold banner</option><option value="minimal">Minimal</option><option value="two">Two-column</option></select></label>
+
+<div id="thumbs" role="group" aria-label="Template"></div>
+</div>
+<section id="match" aria-label="Job match checker">
+<div><h2>Check your resume against a job</h2>
+<label>Job description<textarea id="jd" rows="8" placeholder="Paste the full job post here"></textarea></label>
+<label>Upload a resume (PDF, Word .docx or text)<input type="file" id="file" accept=".pdf,.docx,.txt"></label><p id="up" role="status"></p>
+<button type="button" id="fill">Auto-fill a new candidate from this resume</button>
+<label>Existing resume (optional)<textarea id="old" rows="4" placeholder="Paste resume text to check it instead of the form below"></textarea></label></div>
+<div aria-live="polite"><div id="dial" role="img"><b id="score">–</b></div><p id="overview"></p><ul id="checks"></ul></div>
+<div><h3>Missing keywords</h3><p>Add only what’s true for you. Tap one to add it to Skills.</p><div id="missing" class="chips"></div>
+<h3>Matched keywords</h3><div id="found" class="chips"></div>
+<p>This score is a practical estimate. Each employer’s system screens differently.</p></div>
+</section>
+<main>
+<form id="f" autocomplete="on">
+<label>Full name<input name="name" autocomplete="name"></label>
+<label>Job you want<input name="role" placeholder="Software engineer"></label>
+<label>Email, phone, city<input name="contact"></label>
+<label>Summary<textarea name="summary" rows="3" placeholder="Two or three lines on your strengths"></textarea></label>
+<label>Experience<textarea name="experience" rows="6" placeholder="Job title, company, years&#10;• What you did and the result"></textarea></label>
+<label>Education<textarea name="education" rows="3" placeholder="Degree, college, year"></textarea></label>
+<label>Skills<textarea name="skills" rows="2" placeholder="Separate with commas"></textarea></label>
+<label>Projects<textarea name="projects" rows="3"></textarea></label>
+<label>Certifications<textarea name="certs" rows="3"></textarea></label>
+<label>Extra section (languages, awards)<textarea name="extra" rows="3"></textarea></label>
+<details open><summary>Arrange columns (sections)</summary><div id="order"></div></details>
+<details><summary>Rename section headings</summary><label>Summary<input name="h_summary" placeholder="Summary"></label><label>Experience<input name="h_experience" placeholder="Experience"></label><label>Education<input name="h_education" placeholder="Education"></label><label>Skills<input name="h_skills" placeholder="Skills"></label><label>Projects<input name="h_projects" placeholder="Projects"></label><label>Certifications<input name="h_certs" placeholder="Certifications"></label><label>Additional<input name="h_extra" placeholder="Additional"></label></details>
+<button type="button" id="clear">Clear all</button>
+<p id="msg" role="status"></p>
+</form>
+<article aria-label="Resume preview">
+<h2 id="name"></h2><p id="role"></p><p id="contact"></p>
+<section><h3 id="h_summary" data-d="Summary">Summary</h3><p id="summary"></p></section>
+<section><h3 id="h_experience" data-d="Experience">Experience</h3><p id="experience"></p></section>
+<section><h3 id="h_education" data-d="Education">Education</h3><p id="education"></p></section>
+<section><h3 id="h_skills" data-d="Skills">Skills</h3><p id="skills"></p></section>
+<section><h3 id="h_projects" data-d="Projects">Projects</h3><p id="projects"></p></section><section><h3 id="h_certs" data-d="Certifications">Certifications</h3><p id="certs"></p></section><section><h3 id="h_extra" data-d="Additional">Additional</h3><p id="extra"></p></section>
+</article>
+</main>
+<section class="tool"><h2>Download resume</h2><button type="button" id="pdf">Download resume (PDF)</button> <button type="button" id="doc">Download resume (Word)</button><p id="dm" role="status"></p></section>
+<section class="tool"><h2>Related jobs</h2><p>Enter “Job you want” in the form, then open a search.</p><label>City<input id="city" placeholder="Hyderabad"></label><label>Experience<select id="exp"><option value="">Any</option><option value="0">Fresher</option><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option><option value="8">8 years</option><option value="10">10+ years</option></select></label><nav id="jobs"></nav></section>
+<section class="tool"><h2>Cover letter</h2><button type="button" id="mk">Write a draft</button> <button type="button" id="cp">Copy letter</button> <button type="button" id="clpdf">Download letter (PDF)</button> <button type="button" id="cldoc">Download letter (Word)</button>
+<label>Edit before sending<textarea id="cl" rows="12"></textarea></label><p id="clm" role="status"></p></section>
+<section class="tool"><h2>Backup and restore</h2><p>A backup holds every candidate’s details, so keep it private.</p>
+<button type="button" id="bk">Copy backup</button> <button type="button" id="dl">Download backup</button>
+<label>Paste a backup to restore<textarea id="rs" rows="3"></textarea></label>
+<label>Or choose a backup file<input type="file" id="rf" accept=".json"></label>
+<button type="button" id="go">Restore</button><p id="bkm" role="status"></p></section>
+<section class="tool"><h2>Free resume maker for freshers and professionals</h2>
+<p>SupraHire helps you write a clear resume without signing up. Fill in your details, pick a template and download it as PDF or Word.</p>
+<h3>Check your resume against a job</h3>
+<p>Paste a job description to get an estimated ATS score and see which keywords are missing. Add only skills you really have.</p>
+<h3>Resume tips for freshers</h3>
+<p>Put your education, projects and internships near the top. Say what you did in each project and what came of it. Keep it to one page where you can.</p>
+<h3>Is my data private?</h3>
+<p>Your details are saved in your own browser and are not sent to a SupraHire server.</p></section>
+<footer>Application developed by Suprateck Solutions</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const f=document.getElementById('f'),fields=[...f.querySelectorAll('input,textarea')],btn=document.getElementById('clear'),msg=document.getElementById('msg');
+let armed=false;
+function draw(){
+  for(const el of fields){
+    const out=document.getElementById(el.name),v=el.value.trim();
+    if(el.name.startsWith('h_')){out.textContent=v||out.dataset.d;continue}
+    out.textContent=v||(el.name==='name'?'Your name':'');
+    if(v&&out.closest('section'))out.replaceChildren(...v.split('\n').map(line=>{const d=document.createElement('div'),m=line.match(/^\s*[•*-]\s*(.*)$/);d.textContent=m?m[1]:line.trim();d.className=m?'li':'ln';return d}));
+    const s=out.closest('section'); if(s) s.hidden=!v;
+  }
+}
+let db={list:{},cur:''},canSave=true;
+function save(){
+  const c=db.list[db.cur];if(!c)return;
+  c.f=Object.fromEntries(fields.map(e=>[e.name,e.value]));
+  c.jd=document.getElementById('jd').value;c.old=document.getElementById('old').value;c.tpl=document.getElementById('tpl').value;c.cl=document.getElementById('cl').value;
+  const o=document.querySelector('#who option:checked');if(o)o.textContent=c.f.name.trim()||o.dataset.d;
+  try{if(canSave)localStorage.setItem('profiles',JSON.stringify(db));msg.textContent=''}
+  catch(e){msg.textContent='This browser can’t save your text. Export your PDF before closing.'}
+}
+f.addEventListener('input',()=>{armed=false;btn.textContent='Clear all';draw();save()});
+f.addEventListener('submit',e=>e.preventDefault());
+btn.onclick=()=>{
+  if(!armed){armed=true;btn.textContent='Tap again to erase everything';return}
+  f.reset();armed=false;btn.textContent='Clear all';draw();save();
+};
+
+const jd=document.getElementById('jd'),old=document.getElementById('old'),$=i=>document.getElementById(i);
+const STOP=new Set('a an and are as at be been by can for from has have in into is it its of on or our that the their them they this to we will with you your who what when where which while all any but not also more most such other than then about across using use used work working works job role team teams company candidate candidates experience experienced years year strong good great excellent ability able skill skills required requirements preferred plus must should would responsibilities responsibility including include includes etc looking seeking join help new well knowledge understanding proficiency proficient familiarity familiar degree apply opportunity environment within per may like need needs day high'.split(' '));
+const PHRASES=['project management','product management','machine learning','data analysis','data science','customer service','digital marketing','problem solving','rest api','version control','unit testing','stakeholder management','user experience','financial analysis','supply chain','social media','cloud computing','full stack','power bi','node js','react native'];
+const norm=t=>' '+t.toLowerCase().replace(/[^\p{L}\p{N}+#.]+/gu,' ').replace(/\.(?=\s|$)/g,'').split(/\s+/).map(w=>w.length>3&&!/(ss|js|is|us)$/.test(w)?w.replace(/s$/,''):w).join(' ')+' ';
+function keywords(t){
+  let n=norm(t);const top=[];
+  for(const p of PHRASES){const k=norm(p);if(n.includes(k)){top.push([p,k]);n=n.split(k).join(' | ')}}
+  const c={};
+  for(const w of n.trim().split(' '))if(w.length>1&&!STOP.has(w)&&!/^[\d.+]+$/.test(w))c[w]=(c[w]||0)+1;
+  const raw=t.toLowerCase().match(/[\p{L}\p{N}+#.]+/gu)||[];
+  const show=w=>raw.map(r=>r.replace(/\.$/,'')).find(r=>norm(r).trim()===w)||w;
+  return top.concat(Object.keys(c).sort((a,b)=>c[b]-c[a]).map(w=>[show(w),' '+w+' '])).slice(0,25);
+}
+function chip(box,label,add){
+  const e=document.createElement(add?'button':'span');e.textContent=label;
+  if(add){e.type='button';e.onclick=()=>{const k=f.elements.skills;k.value+=(k.value.trim()?', ':'')+label;k.dispatchEvent(new Event('input',{bubbles:true}))}}
+  $(box).append(e);
+}
+function check(){
+  const pasted=old.value.trim(),text=pasted||fields.filter(e=>!e.name.startsWith('h_')).map(e=>e.value).join('\n');
+  const has=h=>pasted?new RegExp(h,'i').test(pasted):!!f.elements[h].value.trim();
+  const tests=[
+    [/\S+@\S+\.\S+/.test(text),'Add an email address'],
+    [/\+?\d[\d\s()-]{8,}\d/.test(text),'Add a phone number'],
+    ...['summary','experience','education','skills'].map(h=>[has(h),'Add a '+h+' section']),
+    [/\d+\s*(%|percent|x\b|\+|users|customers|people|hours|days|projects|lakh|crore|million)|[$₹€£]\s?\d/i.test(text),'Add numbers that show results'],
+    [text.split(/\s+/).filter(Boolean).length>=150,'Add more detail (aim for 150+ words)']];
+  const keys=jd.value.trim()?keywords(jd.value):[],n=norm(text);
+  $('missing').textContent=$('found').textContent='';
+  let hit=0;
+  for(const [label,k] of keys){if(n.includes(k)){hit++;chip('found',label)}else chip('missing',label,!pasted)}
+  $('checks').replaceChildren(...tests.filter(t=>!t[0]).map(t=>Object.assign(document.createElement('li'),{textContent:t[1]})));
+  const score=keys.length?Math.round(70*hit/keys.length+30*tests.filter(t=>t[0]).length/tests.length):null;
+  $('score').textContent=score??'–';$('dial').style.setProperty('--p',score||0);
+  $('dial').setAttribute('aria-label',score===null?'No score yet':'ATS score '+score+' out of 100');
+  $('overview').textContent=score===null?'Paste a job description to see your ATS score.':hit+' of '+keys.length+' keywords matched. '+(score>=75?'Strong match.':score>=50?'Fair match. Close the gaps below.':'Weak match. Tailor your resume to this job.');
+}
+const who=$('who'),tpl=$('tpl'),del=$('del'),file=$('file'),up=$('up'),art=document.querySelector('article');
+function add(data){const id='c'+Date.now();db.list[id]=data||{f:{},jd:'',old:'',tpl:''};db.cur=id}
+function show(){
+  who.replaceChildren(...Object.entries(db.list).map(([id,c],i)=>{const o=new Option((c.f.name||'').trim()||'Candidate '+(i+1),id);o.dataset.d='Candidate '+(i+1);return o}));
+  who.value=db.cur;const c=db.list[db.cur];
+  fields.forEach(e=>e.value=c.f[e.name]||'');jd.value=c.jd||'';old.value=c.old||'';tpl.value=c.tpl||'';art.className=tpl.value;$('cl').value=c.cl||'';mark();layout();;up.textContent='';del.textContent='Delete candidate';del.dataset.armed='';draw();check();
+}
+try{
+  const d=JSON.parse(localStorage.getItem('profiles'));
+  if(d&&d.list&&d.list[d.cur])db=d;
+  else add({f:JSON.parse(localStorage.getItem('resume')||'{}'),jd:localStorage.getItem('jd')||'',old:'',tpl:''});
+}catch(e){canSave=false;add()}
+who.onchange=()=>{db.cur=who.value;show();save()};
+$('new').onclick=()=>{add();show();save()};
+del.onclick=()=>{
+  if(!del.dataset.armed){del.dataset.armed='1';del.textContent='Tap again to delete';return}
+  delete db.list[db.cur];db.cur=Object.keys(db.list)[0];if(!db.cur)add();show();save();
+};
+tpl.onchange=()=>{art.className=tpl.value;save()};
+jd.oninput=old.oninput=()=>{save();check()};
+f.addEventListener('input',check);btn.addEventListener('click',check);
+async function readFile(x){
+  const n=x.name.toLowerCase();
+  if(n.endsWith('.txt'))return x.text();
+  const buf=await x.arrayBuffer();
+  if(n.endsWith('.docx'))return(await mammoth.extractRawText({arrayBuffer:buf})).value;
+  const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;let out='';
+  for(let i=1;i<=pdf.numPages;i++){const t=await(await pdf.getPage(i)).getTextContent();out+=t.items.map(v=>v.str+(v.hasEOL?'\n':'')).join(' ')+'\n'}
+  return out;
+}
+file.onchange=async()=>{
+  const x=file.files[0],id=db.cur;if(!x)return;up.textContent='Reading file…';
+  try{
+    const t=(await readFile(x)).trim();if(id!==db.cur)return;
+    if(!t){up.textContent='No text found. This may be a scanned image; paste the text instead.';return}
+    old.value=t;save();check();up.textContent='Resume loaded below.';
+  }catch(e){up.textContent='Couldn’t read this file. Paste the resume text instead.'}
+};
+function mark(){for(const b of $('thumbs').children)b.setAttribute('aria-pressed',b.dataset.t===tpl.value)}
+for(const o of tpl.options){const b=document.createElement('button');b.type='button';b.dataset.t=o.value;b.append(document.createElement('i'),o.text);b.onclick=()=>{tpl.value=o.value;tpl.onchange();mark()};$('thumbs').append(b)}
+const HEADS=[['summary',/^(professional |career )?(summary|profile|objective)$/],['experience',/^(work |professional )?(experience|employment( history)?)$|^internships?$/],['education',/^(education|academics?|qualifications?|educational qualifications?)$/],['skills',/^(technical |key |core )?skills$/],['projects',/^(academic |key |personal )?projects?$/],['certs',/^certifications?$|^certificates$/],['extra',/^(languages|achievements|awards|hobbies|activities|declaration|personal details)$/]];
+$('fill').onclick=()=>{
+  const text=old.value.trim();if(!text){up.textContent='Upload or paste a resume first.';return}
+  const got={},contact=[];let cur='';
+  for(const line of text.split('\n').map(l=>l.trim()).filter(Boolean)){
+    const key=line.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(),h=HEADS.find(x=>x[1].test(key));
+    if(h){cur=h[0];if(cur==='extra')(got.extra=got.extra||[]).push(line);continue}
+    if(cur)(got[cur]=got[cur]||[]).push(line);
+    else if(!got.name)got.name=[line];
+    else if(/@|\d{5}/.test(line))contact.push(line);
+    else(got.summary=got.summary||[]).push(line);
+  }
+  const data=Object.fromEntries(Object.entries(got).map(([k,v])=>[k,v.join('\n')]));data.contact=contact.join(' | ');
+  add({f:data,jd:jd.value,old:text,tpl:tpl.value});show();save();
+  up.textContent='New candidate created. Check every section, because auto-fill can misplace lines.';
+};
+$('mk').onclick=()=>{
+  if($('cl').value.trim()&&!$('mk').dataset.armed){$('mk').dataset.armed='1';$('clm').textContent='Tap again to replace your letter.';return}
+  delete $('mk').dataset.armed;
+  const v=n=>f.elements[n].value.trim(),skills=v('skills').split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,5).join(', ');
+  $('cl').value=`Dear Hiring Manager,\n\nI am applying for the ${v('role')||'[job title]'} position at [company name].\n\n${v('summary')||'[Two lines about your strengths]'}\n\n${skills?'My main skills include '+skills+'. ':''}[Add one achievement that matches this job.]\n\nI would welcome the chance to discuss how I can contribute. Thank you for your time.\n\nRegards,\n${v('name')||'[Your name]'}\n${v('contact')}`;
+  $('clm').textContent='Fill in the parts in [brackets].';save();
+};
+$('cl').oninput=save;
+async function copy(t,m){try{await navigator.clipboard.writeText(t);$(m).textContent='Copied.'}catch(e){$(m).textContent='Copy didn’t work. Select the text and copy it yourself.';if(m==='bkm'){$('rs').value=t;$('rs').select()}}}
+$('cp').onclick=()=>copy($('cl').value,'clm');
+$('bk').onclick=()=>{save();copy(JSON.stringify(db),'bkm')};
+const cap=window.claude&&window.claude.use?window.claude.use('downloads'):null;
+async function saveFile(name,blob,m){
+  try{
+    if(window.claude&&window.claude.use){
+      const d=await cap;if(!d){$(m).textContent='Downloading isn’t available in this view.';return}
+      await d.save({filename:name,data:blob});
+    }else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+    $(m).textContent='Download requested.';return true;
+  }catch(e){$(m).textContent='The file wasn’t saved. Please try again.'}
+}
+$('dl').onclick=()=>{save();saveFile('resume-backup.json',new Blob([JSON.stringify(db)],{type:'application/json'}),'bkm')};
+const fileName=ext=>(f.elements.name.value.trim().replace(/[^\p{L}\p{N}]+/gu,'-')||'resume')+'.'+ext;
+const sections=()=>[...art.querySelectorAll('section')].filter(x=>!x.hidden&&!x.classList.contains('off')).map(x=>{const p=x.querySelector('p');return[x.querySelector('h3').textContent,f.elements[p.id].value.trim()]});
+$('pdf').onclick=()=>{
+  try{
+    const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});let y=18,odd=false;
+    const color={modern:[91,63,209],elegant:[122,46,77],banner:[42,27,99]}[tpl.value]||[29,24,56];
+    const write=(t,size,bold,c)=>{
+      t=t.replace(/₹/g,'Rs.').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+      if(/[^\x00-\xff•]/.test(t))odd=true;
+      doc.setFont(tpl.value==='elegant'?'times':'helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...(c||[29,24,56]));
+      const bm=t.match(/^\s*[•*-]\s*(.*)$/s),ind=bm?4:0;if(bm)t=bm[1];
+      doc.splitTextToSize(t,178-ind).forEach((l,i)=>{if(y>280){doc.addPage();y=18}if(bm&&!i)doc.text('•',16,y);doc.text(l,16+ind,y);y+=size*.48});
+    };
+    write(f.elements.name.value.trim()||'Your name',20,true,color);
+    for(const k of ['role','contact']){const v=f.elements[k].value.trim();if(v)write(v,11)}
+    for(const [h,t] of sections()){y+=3;if(y>265){doc.addPage();y=18}write(h,13,true,color);doc.setDrawColor(...color);doc.line(16,y-3.5,194,y-3.5);y+=1.5;t.split('\n').forEach(line=>write(line.trim(),10.5))}
+    saveFile(fileName('pdf'),doc.output('blob'),'dm').then(ok=>{if(odd)$('dm').textContent+=' Some characters may not show in this PDF. Use your browser’s Print option instead.';else if(ok)later()});
+  }catch(e){$('dm').textContent='Couldn’t make the PDF. Use your browser’s Print option.'}
+};
+$('doc').onclick=async()=>{
+  try{
+    const color={modern:'5B3FD1',elegant:'7A2E4D',banner:'2A1B63'}[tpl.value]||'1D1838',font=tpl.value==='elegant'?'Cambria':'Calibri';
+    const x=t=>t.replace(/[\x00-\x08\x0b-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const para=(t,size,head)=>'<w:p><w:pPr>'+(head?'<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="'+color+'"/></w:pBdr><w:spacing w:before="200" w:after="80"/>':'<w:spacing w:after="40"/>')+'</w:pPr><w:r><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'"/>'+(head?'<w:b/><w:color w:val="'+color+'"/>':'')+'<w:sz w:val="'+size*2+'"/></w:rPr><w:t xml:space="preserve">'+x(t)+'</w:t></w:r></w:p>';
+    let body=para(f.elements.name.value.trim()||'Your name',20,true);
+    for(const k of ['role','contact']){const v=f.elements[k].value.trim();if(v)body+=para(v,11)}
+    for(const [h,t] of sections())body+=para(h,13,true)+t.split('\n').map(l=>{const m=l.match(/^\s*[•*-]\s*(.*)$/),p=para(m?m[1]:l.trim(),11);return m?p.replace('<w:spacing w:after="40"/>','<w:spacing w:after="40"/><w:ind w:left="284" w:hanging="284"/>').replace('<w:t xml:space','<w:t>•</w:t><w:tab/><w:t xml:space'):p}).join('');
+    const z=new JSZip(),top='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    z.file('[Content_Types].xml',top+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    z.file('_rels/.rels',top+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    z.file('word/document.xml',top+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="900" w:bottom="1000" w:left="900"/></w:sectPr></w:body></w:document>');
+    if(await saveFile(fileName('docx'),await z.generateAsync({type:'blob'}),'dm'))later();
+  }catch(e){$('dm').textContent='Couldn’t make the Word file.'}
+};
+$('rf').onchange=async()=>{const x=$('rf').files[0];if(x)$('rs').value=await x.text()};
+$('go').onclick=()=>{
+  try{
+    const list=Object.values(JSON.parse($('rs').value).list);
+    if(!list.length||!list.every(c=>c&&c.f&&Object.values(c.f).every(v=>typeof v==='string')))throw 0;
+    list.forEach((c,i)=>{db.cur='r'+Date.now()+i;db.list[db.cur]=c});
+    show();save();$('rs').value='';$('bkm').textContent='Restored '+list.length+' candidate(s) alongside your current ones.';
+  }catch(e){$('bkm').textContent='That doesn’t look like a backup from this app.'}
+};
+function jobs(){
+  const r=f.elements.role.value.trim(),c=$('city').value.trim(),e=encodeURIComponent;
+  const x=$('exp').value,n0=Number(x),words=x===''?'':n0?' '+x+' years experience':' fresher';
+  const level=x===''?'':'&f_E='+(n0===0?2:n0<3?'2%2C3':n0<5?3:4);
+  const slug=t=>e(t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+  const list=r?[['Naukri','https://www.naukri.com/'+slug(r)+'-jobs'+(c?'-in-'+slug(c):'')+(x===''?'':'?experience='+x)],['LinkedIn','https://www.linkedin.com/jobs/search/?keywords='+e(r)+'&location='+e(c)+level],['Indeed','https://in.indeed.com/jobs?q='+e(r+words)+'&l='+e(c)],['Google','https://www.google.com/search?q='+e(r+' jobs'+(c?' in '+c:'')+words)]]:[];
+  $('jobs').replaceChildren(...list.map(([n,u])=>{const a=Object.assign(document.createElement('a'),{href:u,textContent:n+' jobs',target:'_blank',rel:'noopener'});a.style.cssText='color:inherit;border-color:var(--accent)';return a}));
+}
+f.addEventListener('input',jobs);$('city').oninput=jobs;$('exp').onchange=jobs;who.addEventListener('change',jobs);$('new').addEventListener('click',jobs);$('fill').addEventListener('click',jobs);
+setTimeout(jobs);
+function layout(){
+  const c=db.list[db.cur],l=c.lay||(c.lay={order:['summary','experience','education','skills','projects','certs','extra'],hide:[],br:''});
+  $('order').replaceChildren(...l.order.map((id,i)=>{
+    const s=$(id).closest('section'),off=l.hide.includes(id);art.append(s);s.classList.toggle('off',off);s.style.breakBefore=l.br===id?'column':'';
+    const row=document.createElement('div'),name=document.createElement('b');name.textContent=$('h_'+id).textContent;row.append(name);
+    const btn=(t,label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',label+' '+name.textContent);b.onclick=()=>{fn();layout();save()};row.append(b)};
+    const move=d=>{const j=i+d;if(j>=0&&j<l.order.length)[l.order[i],l.order[j]]=[l.order[j],l.order[i]]};
+    btn('↑','Move up',()=>move(-1));btn('↓','Move down',()=>move(1));
+    btn(off?'Show':'Hide',off?'Show':'Hide',()=>{l.hide=off?l.hide.filter(x=>x!==id):[...l.hide,id]});
+    if(tpl.value==='two')btn(l.br===id?'Column 2 starts here ✓':'Start column 2','Start column 2 at',()=>{l.br=l.br===id?'':id});
+    return row;
+  }));
+}
+f.addEventListener('input',layout);tpl.addEventListener('change',layout);$('thumbs').addEventListener('click',layout);
+const letter=()=>{const t=$('cl').value.trim();if(!t)$('clm').textContent='Write your letter first.';return t};
+const letterName=ext=>'Cover-letter-'+fileName(ext);
+$('clpdf').onclick=()=>{
+  let t=letter();if(!t)return;
+  try{
+    t=t.replace(/₹/g,'Rs.').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+    const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});doc.setFontSize(11);let y=22;
+    for(const l of doc.splitTextToSize(t,170)){if(y>277){doc.addPage();y=22}doc.text(l,20,y);y+=5.8}
+    saveFile(letterName('pdf'),doc.output('blob'),'clm');
+  }catch(e){$('clm').textContent='Couldn’t make the PDF. Try Word instead.'}
+};
+$('cldoc').onclick=async()=>{
+  const t=letter();if(!t)return;
+  try{
+    const x=v=>v.replace(/[\x00-\x08\x0b-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const body=t.split('\n').map(l=>'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+x(l)+'</w:t></w:r></w:p>').join('');
+    const z=new JSZip(),top='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    z.file('[Content_Types].xml',top+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    z.file('_rels/.rels',top+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    z.file('word/document.xml',top+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1200" w:right="1100" w:bottom="1200" w:left="1100"/></w:sectPr></w:body></w:document>');
+    await saveFile(letterName('docx'),await z.generateAsync({type:'blob'}),'clm');
+  }catch(e){$('clm').textContent='Couldn’t make the Word file.'}
+};
+const timers={};
+function erase(id){delete db.list[id];if(db.cur===id){db.cur=Object.keys(db.list)[0];if(!db.cur)add()}try{localStorage.removeItem('resume');localStorage.removeItem('jd')}catch(e){}show();save()}
+function later(){
+  const id=db.cur,c=db.list[id];c.del=true;save();clearTimeout(timers[id]);
+  timers[id]=setTimeout(()=>{erase(id);$('dm').textContent='Candidate data erased.'},60000);
+  const b=document.createElement('button');b.type='button';b.textContent='Keep this data';
+  b.onclick=()=>{clearTimeout(timers[id]);if(db.list[id])delete db.list[id].del;save();$('dm').textContent='Data kept.'};
+  $('dm').replaceChildren('Downloaded. This candidate will be erased in 1 minute. ',b);
+}
+for(const [id,c] of Object.entries(db.list))if(c.del)erase(id);
+show();save();
+</script>
+</body>
+</html>
